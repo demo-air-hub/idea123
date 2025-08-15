@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.InternMapper">
+
+    <resultMap id="InternMap" type="com.example.demo.entity.Intern">
+        <id property="tel" column="tel"/>
+        <result property="name" column="name"/>
+        <result property="gender" column="gender"/>
+        <result property="identity" column="identity"/>
+        <result property="emergencyTel" column="emergencyTel"/>
+        <result property="college" column="college"/>
+        <result property="major" column="major"/>
+        <result property="grade" column="grade"/>
+        <result property="department" column="department"/>
+        <result property="mentor" column="mentor"/>
+        <result property="park" column="park"/>
+        <result property="startTime" column="startTime"/>
+        <result property="endTime" column="endTime"/>
+        <result property="remoteStartTime" column="remoteStartTime"/>
+        <result property="remoteEndTime" column="remoteEndTime"/>
+        <result property="areaAccess" column="areaAccess"/>
+        <result property="buildingAccess" column="buildingAccess"/>
+        <result property="network" column="network"/>
+        <result property="station" column="station"/>
+        <result property="task" column="task"/>
+        <result property="detailTask" column="detailTask"/>
+        <result property="note" column="note"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.example.demo.entity.Intern">
+        INSERT INTO intern (
+            tel, name, gender, identity, emergencyTel, college, major, grade,
+            department, mentor, park, startTime, endTime, remoteStartTime, remoteEndTime,
+            areaAccess, buildingAccess, network, station, task, detailTask, note
+        ) VALUES (
+                     #{tel}, #{name}, #{gender}, #{identity}, #{emergencyTel}, #{college}, #{major}, #{grade},
+                     #{department}, #{mentor}, #{park}, #{startTime}, #{endTime}, #{remoteStartTime}, #{remoteEndTime},
+                     #{areaAccess}, #{buildingAccess}, #{network}, #{station}, #{task}, #{detailTask}, #{note}
+                 )
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM intern WHERE tel = #{tel}
+    </delete>
+
+    <update id="update" parameterType="com.example.demo.entity.Intern">
+        UPDATE intern SET
+                          name = #{name},
+                          gender = #{gender},
+                          identity = #{identity},
+                          emergencyTel = #{emergencyTel},
+                          college = #{college},
+                          major = #{major},
+                          grade = #{grade},
+                          department = #{department},
+                          mentor = #{mentor},
+                          park = #{park},
+                          startTime = #{startTime},
+                          endTime = #{endTime},
+                          remoteStartTime = #{remoteStartTime},
+                          remoteEndTime = #{remoteEndTime},
+                          areaAccess = #{areaAccess},
+                          buildingAccess = #{buildingAccess},
+                          network = #{network},
+                          station = #{station},
+                          task = #{task},
+                          detailTask = #{detailTask},
+                          note = #{note}
+        WHERE tel = #{tel}
+    </update>
+    <update id="updateName">
+        UPDATE intern SET name = #{name} WHERE tel = #{tel}
+    </update>
+
+    <select id="selectAll" resultMap="InternMap">
+        SELECT * FROM intern
+    </select>
+
+    <select id="selectByTel" resultMap="InternMap">
+        SELECT * FROM intern WHERE tel = #{tel}
+    </select>
+
+    <select id="selectByDepartment" resultMap="InternMap">
+        SELECT * FROM intern WHERE department = #{department}
+    </select>
+
+    <select id="selectByMentor" resultMap="InternMap">
+        SELECT * FROM intern WHERE mentor = #{mentor}
+    </select>
+</mapper>
